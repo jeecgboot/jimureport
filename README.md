@@ -16,6 +16,9 @@ v2.5.6.1 | 2026-11-02
 [![GitHub stars](https://img.shields.io/github/stars/jeecgboot/JimuReport.svg?style=social&label=Stars)](https://github.com/jeecgboot/JimuReport)
 [![GitHub forks](https://img.shields.io/github/forks/jeecgboot/JimuReport.svg?style=social&label=Fork)](https://github.com/jeecgboot/JimuReport)
 
+> [!TIP]
+> **🚀 新品推荐：[Prompt2App](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme) —— 说一句话，AI 帮你生成完整应用。** 不用写代码，在线生成、即刻可用，[立即免费体验 →](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme)
+
 
 > **积木报表：免费开源的报表与 BI 工具，可视化报表设计、数据大屏、仪表盘、打印设计、数据填报一站搞定；AI 一句话生成报表和大屏，Chat2BI 智能问数，类 Excel 在线设计，兼容国产信创数据源，是帆软、润乾报表的免费替代。** ✨
 

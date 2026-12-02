@@ -16,6 +16,9 @@ v2.5.6.1 | 2026-11-02
 [![GitHub stars](https://img.shields.io/github/stars/jeecgboot/JimuReport.svg?style=social&label=Stars)](https://github.com/jeecgboot/JimuReport)
 [![GitHub forks](https://img.shields.io/github/forks/jeecgboot/JimuReport.svg?style=social&label=Fork)](https://github.com/jeecgboot/JimuReport)
 
+> [!TIP]
+> **🚀 New: [Prompt2App](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme) — describe an app in one sentence, and AI builds the whole thing for you.** No coding needed, generated online and ready to use. [Try it free →](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme)
+
 
 > **JimuReport: a free and open-source reporting and BI tool — visual report design, data big screens, dashboards, print design, and data entry in one place, plus Chat2BI intelligent Q&A; a free alternative to FineReport and RunQian Report. Generate reports and data screens from one sentence, refine them through conversational AI, design online in an Excel-like editor, and connect to Xinchuang / domestic data sources.** ✨
 
