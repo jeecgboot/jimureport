@@ -220,7 +220,7 @@ jeecg:
       # API Key（必填，留空则 AI 功能不可用）
       api-key: sk-xxxxxxxxxxxxxxxxxxxx
       # 模型名（必填）
-      model: deepseek-v4-pro
+      model: deepseek-flash
       # 单次生成最大 token 数，可选，DeepSeek 合法范围 [1, 393216]
       max-tokens:
       # 采样温度，可选，建议设为 0（输出稳定）
@@ -238,7 +238,7 @@ jeecg:
 
 | 服务商 | base-url | 推荐模型 |
 | --- | --- | --- |
-| DeepSeek（推荐） | `https://api.deepseek.com` | `deepseek-v4-pro` |
+| DeepSeek（推荐） | `https://api.deepseek.com` | `deepseek-flash` |
 | OpenAI | `https://api.openai.com` | `gpt-4o` |
 | 通义千问（阿里云） | `https://dashscope.aliyuncs.com/compatible-mode` | `qwen-max` |
 | 文心一言（百度） | `https://qianfan.baidubce.com/v2` | `ernie-4.5-8k` |

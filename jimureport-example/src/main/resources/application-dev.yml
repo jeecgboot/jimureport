@@ -118,7 +118,7 @@ jeecg:
       # API Key（必填，留空则 AI 不可用）
       api-key: 
       # 模型名
-      model: deepseek-v4-pro
+      model: deepseek-flash
       #确定性输出，默认temperature=0
       temperature: 0
       #单次输出最大 token 数，DeepSeek 合法范围[1,393216]
