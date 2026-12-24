@@ -17,7 +17,7 @@ v2.6.0 | 2026-12-25
 [![GitHub forks](https://img.shields.io/github/forks/jeecgboot/JimuReport.svg?style=social&label=Fork)](https://github.com/jeecgboot/JimuReport)
 
 > [!TIP]
-> **🚀 新品推荐：[Prompt2App](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme) —— 说一句话，AI 帮你生成完整应用。** 不用写代码，在线生成、即刻可用，[立即免费体验 →](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme)
+> **🚀 新品推荐：[Prompt2App](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme) —— 说一句话，AI 帮你生成完整应用。** [免费体验 →](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme)
 
 
 > **积木报表：免费开源的报表与 BI 工具，可视化报表设计、数据大屏、仪表盘、打印设计、数据填报一站搞定；AI 一句话生成报表和大屏，Chat2BI 智能问数，类 Excel 在线设计，兼容国产信创数据源，是帆软、润乾报表的免费替代。** ✨
@@ -31,13 +31,13 @@ v2.6.0 | 2026-12-25
 
 **AI 时代的报表产品**：一句话即可生成报表、大屏、门户，用对话的方式修改报表和大屏——彻底解放双手，告别“产品不会用”的难题！
 
-- **🤖 AI 助手**：设计器内置 AI 入口，配置即用。一句话描述需求或上传截图，自动生成报表、大屏、仪表盘；不满意就接着说，AI 持续修改优化。
-- **🖥️ 智能大屏**：一句话生成完整数据大屏，图表布局、配色主题、数据绑定一步到位；类 Word 风格设计，组件随意拖动微调。
-- **💬 Chat2BI 智能问数（JimuChatBI）**：首款免费开源对话式 BI，不写 SQL、不拖拽配置，提问即得表格、图表与分组汇总。
-- **🧩 AI Skills**：开源 Claude Code 技能包（[jeecgboot/skills](https://github.com/jeecgboot/skills)），在 Claude Code 中用自然语言直接创建报表、大屏、仪表盘与 ChatBI。
-- **📊 类 Excel 设计器**：在线拖拽、所见即所得，复杂报表也能精细调整。
-- **🏢 企业级功能**：分组 / 交叉 / 主子报表、**多 Sheet 报表**、数据钻取、**一键打印**、套打与发票打印、**数据填报**、**移动端报表**、二维码条码等一应俱全。
-- **🌐 全场景覆盖**：大屏、仪表盘、门户、移动端一次开发、多端适配，兼容国产信创数据源。
+- **✨ AI 助手**：设计器内置 AI 入口，配置即用。一句话描述需求或上传截图，自动生成报表、大屏、仪表盘；不满意就接着说，AI 持续修改优化。
+- **🎨 智能大屏**：一句话生成完整数据大屏，图表布局、配色主题、数据绑定一步到位；类 Word 风格设计，组件随意拖动微调。
+- **💡 Chat2BI 智能问数（JimuChatBI）**：首款免费开源对话式 BI，不写 SQL、不拖拽配置，提问即得表格、图表与分组汇总。
+- **⚡ AI Skills**：开源 Claude Code 技能包（[jeecgboot/skills](https://github.com/jeecgboot/skills)），在 Claude Code 中用自然语言直接创建报表、大屏、仪表盘与 ChatBI。
+- **📝 类 Excel 设计器**：在线拖拽、所见即所得，复杂报表也能精细调整。
+- **💎 企业级功能**：分组 / 交叉 / 主子报表、**多 Sheet 报表**、数据钻取、**一键打印**、套打与发票打印、**数据填报**、**移动端报表**、二维码条码等一应俱全。
+- **🚀 全场景覆盖**：大屏、仪表盘、门户、移动端一次开发、多端适配，兼容国产信创数据源。
 
 > - **专注开源** —— 打造「专业 · 易用 · AI 智能」的数据可视化报表、大屏与门户
 > - **开源协议** —— 功能免费、可商用、代码不开放
@@ -75,7 +75,7 @@ v2.6.0 | 2026-12-25
 
 > 支持快速集成 SpringBoot 脚手架项目中。SpringBoot4 版本要求 JDK17 及以上、SpringBoot2 版要求 JDK8+。详细配置见 [快速集成文档](https://help.jimureport.com/quick.html)。
 
-> ⚠️ **v2.5.4 签名机制有重大变更，以下模块必须同步升级**：积木报表 `2.5.4` + 积木BI大屏/仪表盘 `2.5.4` + 积木问数 JimuChatBI `1.2.0`。三者签名与加密方案同源，版本不匹配会出现验签失败、数据源连不上等问题；未集成的模块可忽略。
+> ⚠️ **v2.5.4 起签名机制变更**：积木报表、积木BI 须同步升级，积木问数须为 `1.2.0`，否则验签失败。
 
 #### 第一步：引入积木报表依赖
 
@@ -285,42 +285,9 @@ jeecg:
 
 > 提示词示例库：[AI 报表](https://help.jimureport.com/rumen/jimureport-prompts) · [AI 大屏](https://help.jimureport.com/rumen/bigscreen-prompts)
 
-#### 🚀 一键安装 Claude Code + 积木 Skills
+#### 🚀 积木 Skills
 
-**方式一：一行命令装齐全套环境**
-
-国内镜像加速，一次装齐 Node.js、Python 3.12+、Git、Claude Code、JimuReport Skills，并接入 DeepSeek v4 模型后端（按 token 计费，[需自备 API Key](https://platform.deepseek.com/api_keys)），跑完即可使用。
-
-Windows (PowerShell)：
-
-```
-irm https://www.qiaoqiaoyun.com/claude/boot.ps1 | iex
-```
-
-macOS / Linux：
-
-```
-curl -fsSL https://www.qiaoqiaoyun.com/claude/install-claude-code.sh | bash
-```
-
-**方式二：已装 Claude Code，只装 Skills**
-
-```
-git clone https://github.com/jeecgboot/skills.git ~/.claude/skills
-# 更新： cd ~/.claude/skills && git pull
-```
-
-安装完成后，新开终端运行 `claude`，即可用自然语言生成报表与大屏。
-
-> Skills 开源仓库：https://github.com/jeecgboot/skills · 技能官网：https://jimureport.com/skills
-
-#### 📦 技能清单
-
-| 技能 | 作用 | 一句话示例 |
-| --- | --- | --- |
-| `jimureport` | 一句话生成报表 | 做一个按部门分组的工资统计报表 |
-| `jimubi-bigscreen` | 一句话生成大屏 | 做一个智慧物流监控大屏 |
-| `jimubi-dashboard` | 一句话生成仪表盘 / 门户 | 生成一个销售运营 KPI 看板 |
+在 Claude Code 中一句话生成报表、大屏和仪表盘，安装方法见官网：[https://jimureport.com/skills](https://jimureport.com/skills)
 
 
 ## 数据库兼容
@@ -352,7 +319,7 @@ git clone https://github.com/jeecgboot/skills.git ~/.claude/skills
 更多功能清单： [http://jimureport.com/plan](http://jimureport.com/plan)
 
 <details>
-<summary><b>📊 报表设计器功能清单（点击展开）</b></summary>
+<summary><b>报表设计器功能清单（点击展开）</b></summary>
 
 ```
 ├─报表设计器
@@ -471,7 +438,7 @@ git clone https://github.com/jeecgboot/skills.git ~/.claude/skills
 </details>
 
 <details>
-<summary><b>📺 大屏设计器功能清单（点击展开）</b></summary>
+<summary><b>大屏设计器功能清单（点击展开）</b></summary>
 
 ```
 ├─大屏设计器
@@ -534,7 +501,7 @@ git clone https://github.com/jeecgboot/skills.git ~/.claude/skills
 </details>
 
 <details>
-<summary><b>📈 仪表盘设计器功能清单（点击展开）</b></summary>
+<summary><b>仪表盘设计器功能清单（点击展开）</b></summary>
 
 ```
 ├─仪表盘设计器
