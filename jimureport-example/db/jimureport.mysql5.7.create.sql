@@ -1209,7 +1209,11 @@ CREATE TABLE `jimu_dict` (
   `type` int(1) unsigned zerofill DEFAULT '0' COMMENT '字典类型0为string,1为number',
   `tenant_id` varchar(10) DEFAULT NULL COMMENT '多租户标识',
   PRIMARY KEY (`id`) USING BTREE,
-  UNIQUE KEY `uk_sd_dict_code` (`dict_code`) USING BTREE
+  KEY `idx_jd_dict_code` (`dict_code`) USING BTREE,
+  KEY `idx_jd_tenant_id` (`tenant_id`) USING BTREE,
+  KEY `idx_jd_create_by` (`create_by`) USING BTREE,
+  KEY `idx_jd_dict_code_tenant_id` (`dict_code`,`tenant_id`) USING BTREE,
+  KEY `idx_jd_dict_code_create_by` (`dict_code`,`create_by`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
@@ -3724,7 +3728,7 @@ CREATE TABLE `onl_drag_dataset_head` (
   `code` varchar(36) DEFAULT NULL COMMENT '编码',
   `parent_id` varchar(36) DEFAULT NULL COMMENT '父id',
   `db_source` varchar(100) DEFAULT NULL COMMENT '动态数据源',
-  `query_sql` varchar(5000) DEFAULT '0' COMMENT '查询数据SQL',
+  `query_sql` longtext COMMENT '查询数据SQL',
   `content` varchar(1000) DEFAULT NULL COMMENT '描述',
   `iz_agent` varchar(10) DEFAULT '0' COMMENT 'iz_agent',
   `data_type` varchar(50) DEFAULT NULL COMMENT '数据类型',
