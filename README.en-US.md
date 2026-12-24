@@ -8,11 +8,10 @@ v2.6.0 | 2026-12-25
 
 
 [![](https://img.shields.io/badge/Author-北京国炬信息技术-orange.svg)](https://guojusoft.com)
-[![](https://img.shields.io/badge/version-2.6.0-brightgreen.svg)](https://github.com/jeecgboot/JimuReport)
-[![](https://img.shields.io/badge/Blog-积木报表官网-blue.svg)](http://jimureport.com)
-[![](https://img.shields.io/badge/Docs-Documentation-9cf.svg)](https://help.jimureport.com)
-[![](https://img.shields.io/badge/Free-Commercial%20Use%20OK-success.svg)](https://jimureport.com/vip)
-[![](https://img.shields.io/badge/AI-Report%20%26%20Big%20Screen%20%26%20ChatBI-ff5722.svg)](https://jimureport.com/skills)
+[![](https://img.shields.io/badge/Website-JimuReport-blue.svg)](http://jimureport.com)
+[![](https://img.shields.io/badge/Docs-Guide-9cf.svg)](https://help.jimureport.com)
+[![](https://img.shields.io/badge/Free-Commercial%20Use-success.svg)](https://jimureport.com/vip)
+[![](https://img.shields.io/badge/AI-Report%20%26%20ChatBI-ff5722.svg)](https://jimureport.com/skills)
 [![GitHub stars](https://img.shields.io/github/stars/jeecgboot/JimuReport.svg?style=social&label=Stars)](https://github.com/jeecgboot/JimuReport)
 [![GitHub forks](https://img.shields.io/github/forks/jeecgboot/JimuReport.svg?style=social&label=Fork)](https://github.com/jeecgboot/JimuReport)
 
