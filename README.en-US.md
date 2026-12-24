@@ -90,7 +90,7 @@ And with the arrival of the AI wave, JimuReport goes a step further by introduci
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-nosql-starter3</artifactId>
-    <version>2.3.0</version>
+    <version>2.6.0</version>
  </dependency>
  <!-- Backend export interface ECharts support package, add as needed -->
  <dependency>

@@ -91,7 +91,7 @@ v2.6.0 | 2026-12-25
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-nosql-starter3</artifactId>
-    <version>2.3.0</version>
+    <version>2.6.0</version>
  </dependency>
  <!-- 后台导出接口Echart图表支持包，按需引入 -->
  <dependency>
