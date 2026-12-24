@@ -4,7 +4,7 @@
 
 # JimuReport — Free & Open-Source Reporting and BI Tool
 
-v2.6.0 | 2026-11-02
+v2.6.0 | 2026-12-25
 
 
 [![](https://img.shields.io/badge/Author-北京国炬信息技术-orange.svg)](https://guojusoft.com)
