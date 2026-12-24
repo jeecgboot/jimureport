@@ -82,6 +82,36 @@ jeecg:
     signatureSecret: dfc4f81aa9a93271869fab53b3aaed91d836429ac3924184
     test-controller:
       enabled: true
+    # 导出PDF、Word的数据条数上限（默认1万）
+    exportMaxDataRows: 500000
+    # 同时导出的最大数量（Excel、大数据导出Excel、PDF、Word共用，默认5，0表示不限制），超出的排队等待
+    exportMaxConcurrent: 5
+    # 导出排队最长等待秒数（默认30），超时提示"当前导出人数较多，请稍后再试"；配0表示不排队，满了立即提示
+    exportQueueTimeout: 30
+    # Excel导出每个sheet的最大行数（默认6万，超出自动分sheet；可按需自定义，导出xls时不要超过65536）。旧参数名 pageSizeNumber 仍兼容
+    excelSheetMaxRows: 100000
+    # 多语言：支持报表列表、设计器、预览、AI、后端提示、登录页，语言有中文、英文、日文；关闭时一律显示中文
+    # 语言选择顺序：URL 参数 jmLang（如 ?jmLang=en-US）> defaultLang > 浏览器语言；只认 langs 里配置的语言
+    i18n:
+      # 是否开启多语言，默认 false
+      enable: true
+      # 默认语言：优先于浏览器语言；不填时用 langs 的第一个，langs 也没配时为 zh-CN
+      defaultLang: zh-CN
+      # 支持的语言：value 是语言代码（与 iView 一致），label 是语言切换下拉里显示的名称（不填时显示语言代码）
+      # 也可以只写语言代码，写成一行：langs: zh-CN,en-US,ja-JP
+      langs:
+        - value: zh-CN
+          label: 简体中文
+        - value: en-US
+          label: English
+        - value: ja-JP
+          label: 日本語
+      # 是否翻译业务数据（报表、图表的数据），默认 false：开启且开了 aiTranslate 时，「报表多语言」里没有译文的数据用 AI 翻译；两个开关有一个没开就不翻译业务数据，也不查「报表多语言」里的译文
+      dataTranslate: false
+      # 业务数据 AI 翻译，默认 false（报表、图表数据还要开启 dataTranslate）：开启后报表、图表数据以及 SQL/API 字典的下拉选项按当前语言用 AI 翻译（原文语言由 AI 判断），
+      # 译文存到「报表多语言」里复用；预览最多等 5 秒，没翻完先显示原文、翻译完页面自动刷新，导出会等翻译完。
+      # 需要配置大模型 jeecg.jmreport.ai；注意：开启后报表数据会发给配置的大模型
+      aiTranslate: false
     ai:
       # OpenAI 兼容 base 地址（必填）
       base-url: https://api.deepseek.com
@@ -99,18 +129,22 @@ jeecg:
     firewall:
       # 数据源安全 (开启后，不允许使用平台数据源、SQL解析加签并且不允许查询数据库)
       dataSourceSafe: false
+      # 是否允许 H2 / HSQLDB / Derby 等嵌入式数据库作为数据源（默认 false。这类库的连接参数和 SQL 能直接执行 Java 代码，仅内网可信环境再开启）v2.5.3+新增
+      allowEmbeddedDb: false
       # SQL解析安全 false: 数据库解析(默认,稳定性好) true: jsqlparser解析(不走数据库,安全级别高) v2.2.1+新增
       #sqlParseSafe: true
       # 低代码开发模式（dev:开发模式，prod:发布模式—关闭在线报表设计功能，分配角色admin、lowdeveloper可放开限制）
       lowCodeMode: dev
       # sql注入检查级别（strict:严格, basic:简单校验, none:不校验）
       sqlInjectionLevel: basic
-      # Api数据集出站请求内网/保留地址校验(SSRF防护)，默认false不校验；此处开启用于本地联调验证白名单逻辑，自建/内网部署一般不需要开启
-      apiDsIpCheck: false
-      # Api数据集内网ip白名单（支持IP/CIDR网段/域名，非字面量IP会按域名精确匹配处理），仅在apiDsIpCheck=true时生效
-      apiDsIpWhite:
-        - api.jeecg.com
-        - bootapi.jeecg.com
+      # 是否允许API数据集、API字典等访问本地地址（本机、内网、云元数据等），默认true；对外暴露的环境建议设为false（旧参数 apiDsIpCheck: true 已过时，仍兼容）
+      allowLocalAddress: true
+      # 本地地址白名单：allowLocalAddress=false 时仍允许访问的内网/本机地址，支持IP/CIDR网段/域名/地址:端口（地址:端口只放行该端口）；公网地址无需配置（旧参数 apiDsIpWhite 已过时，仍兼容）
+      #localAddressWhiteList:
+      #  - 192.168.1.10
+      #  - 10.22.1.0/24
+      #  - localhost:9999        # 本机其他服务（如微服务网关），只放行该端口
+      #  - api.jeecg.com:443     # 域名解析到本机、经 nginx 443 转发到积木时，只放行 443
     # 邮件发送
     mail:
       # 是否开启

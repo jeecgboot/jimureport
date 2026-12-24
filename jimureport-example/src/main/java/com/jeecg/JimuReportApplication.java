@@ -27,18 +27,23 @@ public class JimuReportApplication {
         String loginTip = "";
         SecurityConfig securityConfig = application.getBean(SecurityConfig.class);
         if (securityConfig.isGeneratedPassword()) {
-            loginTip = "管理员账号: \t\t" + securityConfig.getUser().getName() + "\n\t" +
-                    "管理员口令: \t\t" + securityConfig.getUser().getPassword() + "\n\t" +
-                    "（未配置口令，每次启动随机生成；可通过环境变量 JIMU_ADMIN_PASSWORD 固定）\n\t";
+            loginTip = "\n" +
+                    "  登录账号   " + securityConfig.getUser().getName() + "\n" +
+                    "  登录口令   " + securityConfig.getUser().getPassword() + "\n" +
+                    "  （口令每次启动随机生成，可通过环境变量 JIMU_ADMIN_PASSWORD 固定）\n";
         }
 
-        System.out.println("\n----------------------------------------------------------\n\t" +
-                "JimuReport 积木报表平台 is running!  Access URL:\n\t" +
-                "报表工作台: \t\thttp://localhost:" + port + path + "/jmreport/list\n\t" +
-                "大屏工作台: \t\thttp://localhost:" + port + path + "/drag/list\n\t" +
-                "ChatBI工作台: \t\thttp://localhost:" + port + path + "/jimu/chat2bi/index\n\t" +
+        // 标签统一为4个汉字，控制台字体的中英文宽度不成整数比时也能对齐
+        String baseUrl = "http://localhost:" + port + path;
+        String line = "------------------------------------------------------------\n";
+        System.out.println("\n" + line +
+                "  JimuReport 积木报表  启动成功\n" +
+                "\n" +
+                "  报表设计   " + baseUrl + "/jmreport/list\n" +
+                "  大屏设计   " + baseUrl + "/drag/list\n" +
+                "  智能问数   " + baseUrl + "/jimu/chat2bi/index\n" +
                 loginTip +
-                "----------------------------------------------------------");
+                line);
     }
 
 }

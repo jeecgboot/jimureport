@@ -4,11 +4,11 @@
 
 # JimuReport — Free & Open-Source Reporting and BI Tool
 
-v2.5.6.1 | 2026-11-02
+v2.6.0 | 2026-11-02
 
 
 [![](https://img.shields.io/badge/Author-北京国炬信息技术-orange.svg)](https://guojusoft.com)
-[![](https://img.shields.io/badge/version-2.5.6.1-brightgreen.svg)](https://github.com/jeecgboot/JimuReport)
+[![](https://img.shields.io/badge/version-2.6.0-brightgreen.svg)](https://github.com/jeecgboot/JimuReport)
 [![](https://img.shields.io/badge/Blog-积木报表官网-blue.svg)](http://jimureport.com)
 [![](https://img.shields.io/badge/Docs-Documentation-9cf.svg)](https://help.jimureport.com)
 [![](https://img.shields.io/badge/Free-Commercial%20Use%20OK-success.svg)](https://jimureport.com/vip)
@@ -84,7 +84,7 @@ And with the arrival of the AI wave, JimuReport goes a step further by introduci
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-spring-boot3-starter</artifactId>
-    <version>2.5.6.1</version>
+    <version>2.6.0</version>
  </dependency>
  <!-- MongoDB, Redis, and file dataset support package, add as needed -->
  <dependency>
@@ -106,7 +106,7 @@ And with the arrival of the AI wave, JimuReport goes a step further by introduci
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-spring-boot4-starter</artifactId>
-    <version>2.5.6.1</version>
+    <version>2.6.0</version>
  </dependency>
 ```
 
@@ -138,7 +138,7 @@ And with the arrival of the AI wave, JimuReport goes a step further by introduci
 <dependency>
   <groupId>org.jeecgframework.jimureport</groupId>
   <artifactId>jimubi-spring-boot3-starter</artifactId>
-  <version>2.5.6.1</version>
+  <version>2.6.0</version>
 </dependency>
 ```
 
@@ -148,7 +148,7 @@ And with the arrival of the AI wave, JimuReport goes a step further by introduci
 <dependency>
   <groupId>org.jeecgframework.jimureport</groupId>
   <artifactId>jimubi-spring-boot4-starter</artifactId>
-  <version>2.5.6.1</version>
+  <version>2.6.0</version>
 </dependency>
 ```
 

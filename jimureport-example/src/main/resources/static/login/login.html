@@ -241,6 +241,8 @@
             justify-content: center;
             align-items: center;
             margin-bottom: 40px !important;
+            /* 英文、日文标题较长，保持一行，居中向两侧展开 */
+            white-space: nowrap;
         }
 
         .form-signin .checkbox {
@@ -276,31 +278,46 @@
             font-size: 13px;
         }
 
+        .lang-switch {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            padding: 4px 8px;
+            border: 1px solid #dcdee2;
+            border-radius: 4px;
+            background: #fff;
+            color: #515a6e;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
     </style>
 </head>
 <body>
+    <!-- 语言切换（后端开启多语言时显示） -->
+    <select id="lang-switch" class="lang-switch" style="display: none;" onchange="JmLoginI18n.change(this.value)"></select>
     <div class="container">
         <form class="form-signin" method="get" action="/doLogin">
-            <h2 class="form-signin-heading">欢迎使用积木报表</h2>
+            <h2 class="form-signin-heading" data-i18n="welcome">欢迎使用积木报表</h2>
             <input type="hidden" id="redirect" name="redirect" value="">
             <p>
                 <label for="username" class="sr-only">Username</label>
-                <input type="text" id="username" name="username" class="form-control" placeholder="请输入用户名" required=""
+                <input type="text" id="username" name="username" class="form-control" placeholder="请输入用户名" data-i18n-placeholder="username" required=""
                        autofocus="">
             </p>
             <p>
                 <label for="password" class="sr-only">Password</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="请输入密码"
+                <input type="password" id="password" name="password" class="form-control" placeholder="请输入密码" data-i18n-placeholder="password"
                        required="">
             </p>
             <p>
-                <div class="error" id="error-message" style="display: none;">
+                <div class="error" id="error-message" style="display: none;" data-i18n="loginError">
                     用户名或密码错误
                 </div>
             </p>
-            <button class="btn btn-lg btn-primary btn-block" type="submit">登录</button>
+            <button class="btn btn-lg btn-primary btn-block" type="submit" data-i18n="login">登录</button>
             <p>
-            <div class="tips" id="default-credentials-tip" style="display: none;">
+            <div class="tips" id="default-credentials-tip" style="display: none;" data-i18n="defaultTip">
             登录口令已随机生成，请在启动日志中查看
             </div>
             </p>
@@ -310,20 +327,187 @@
     <footer class="fixed-bottom center footer">
         <div class="column">
             <div class="center">
-                <a class="spacing" target="_blank"  href="http://www.jimureport.com/">积木官网</a>
+                <a class="spacing" target="_blank"  href="http://www.jimureport.com/" data-i18n="website">积木官网</a>
 <!--                <Icon class="ivu-icon ivu-icon-logo-github spacing" @click="openWindow('https://github.com/jeecgboot/JimuReport')"></Icon>-->
                 <a class="spacing" target="_blank" href="https://github.com/jeecgboot/JimuReport">
                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="github-icon">
                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.744.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.807 1.304 3.492.998.108-.776.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.932 0-1.31.467-2.381 1.235-3.221-.123-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.398 3.003-.403 1.02.005 2.047.137 3.006.403 2.289-1.552 3.296-1.23 3.296-1.23.655 1.653.242 2.873.119 3.176.771.84 1.234 1.911 1.234 3.221 0 4.61-2.803 5.625-5.475 5.922.43.372.823 1.103.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
                     </svg>
                 </a>
-                <a class="spacing" target="_blank"  href="https://help.jimureport.com">文档</a>
+                <a class="spacing" target="_blank"  href="https://help.jimureport.com" data-i18n="docs">文档</a>
             </div>
-            <div style="margin-top: 10px;color: #ccc;">Copyright &copy;2024 北京敲敲云科技 出品</div>
+            <div style="margin-top: 10px;color: #ccc;">Copyright &copy;2024 <span data-i18n="copyright">北京敲敲云科技 出品</span></div>
         </div>
     </footer>
 </body>
 <script>
+    /**
+     * 登录页多语言：语言按 jmLang 参数 → Cookie user-lang → 浏览器语言 → 默认语言识别（与积木报表后端一致），
+     * 切换语言时写入 Cookie user-lang，登录后的积木页面沿用同一语言；后端未开启多语言时一律显示中文
+     * @author wangshuai
+     * @since 2026-11-16 【LHZP-2831】积木报表整体国际化
+     */
+    var JmLoginI18n = {
+        /** 中文写在页面里，这里只放其他语言的翻译 */
+        messages: {
+            'en-US': {
+                title: 'Welcome to JimuReport',
+                welcome: 'Welcome to JimuReport',
+                username: 'Username',
+                password: 'Password',
+                loginError: 'Incorrect username or password',
+                login: 'Log in',
+                defaultTip: 'The login password was randomly generated. Please check the startup log.',
+                website: 'Website',
+                docs: 'Docs',
+                copyright: 'Beijing Qiaoqiaoyun Technology'
+            },
+            'ja-JP': {
+                title: 'JimuReport へようこそ',
+                welcome: 'JimuReport へようこそ',
+                username: 'ユーザー名を入力',
+                password: 'パスワードを入力',
+                loginError: 'ユーザー名またはパスワードが正しくありません',
+                login: 'ログイン',
+                defaultTip: 'ログインパスワードはランダムに生成されました。起動ログを確認してください。',
+                website: '公式サイト',
+                docs: 'ドキュメント',
+                copyright: '北京敲敲雲科技 制作'
+            }
+        },
+
+        /**
+         * 从后端取多语言配置，定好语言后翻译页面并渲染语言切换
+         * @author wangshuai
+         * @since 2026-11-16 【LHZP-2831】积木报表整体国际化
+         */
+        init: function () {
+            var self = this;
+            fetch('/loginLangs')
+                .then(function (res) { return res.json(); })
+                .then(function (conf) {
+                    if (!conf || !conf.enable || !conf.langs || conf.langs.length === 0) {
+                        return;
+                    }
+                    var lang = self.resolve(conf);
+                    self.apply(lang);
+                    self.renderSwitch(conf.langs, lang);
+                })
+                .catch(function () {});
+        },
+
+        /**
+         * 确定当前语言：jmLang 参数 → Cookie user-lang → 浏览器语言 → 默认语言，只认配置里的语言
+         * @param {Object} conf 后端返回的多语言配置
+         * @returns {string} 语言代码，如 en-US
+         */
+        resolve: function (conf) {
+            var candidates = [new URLSearchParams(window.location.search).get('jmLang'), this.getCookie('user-lang')];
+            candidates = candidates.concat(navigator.languages || [navigator.language]);
+            for (var i = 0; i < candidates.length; i++) {
+                var matched = this.match(candidates[i], conf.langs);
+                if (matched) {
+                    return matched;
+                }
+            }
+            return conf.defaultLang;
+        },
+
+        /**
+         * 把传来的语言匹配到配置的语言：先完全匹配，再按语种匹配（en、en-GB 都匹配到 en-US）
+         * @param {string} lang 传来的语言
+         * @param {Array} langs 配置的语言 [{value, label}]
+         * @returns {string|null} 匹配到的语言代码
+         */
+        match: function (lang, langs) {
+            if (!lang) {
+                return null;
+            }
+            var tag = String(lang).replace('_', '-').toLowerCase();
+            var sameLanguage = null;
+            for (var i = 0; i < langs.length; i++) {
+                var value = langs[i].value;
+                var supported = value.replace('_', '-').toLowerCase();
+                if (supported === tag) {
+                    return value;
+                }
+                if (!sameLanguage && supported.split('-')[0] === tag.split('-')[0]) {
+                    sameLanguage = value;
+                }
+            }
+            return sameLanguage;
+        },
+
+        /**
+         * 按语言替换页面文案（没有翻译的保留中文）
+         * @param {string} lang 语言代码
+         */
+        apply: function (lang) {
+            var msg = this.messages[lang];
+            document.documentElement.lang = lang;
+            if (!msg) {
+                return;
+            }
+            if (msg.title) {
+                document.title = msg.title;
+            }
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                var text = msg[el.getAttribute('data-i18n')];
+                if (text) {
+                    el.textContent = text;
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+                var text = msg[el.getAttribute('data-i18n-placeholder')];
+                if (text) {
+                    el.setAttribute('placeholder', text);
+                }
+            });
+        },
+
+        /**
+         * 渲染右上角语言切换下拉
+         * @param {Array} langs 配置的语言 [{value, label}]
+         * @param {string} current 当前语言
+         */
+        renderSwitch: function (langs, current) {
+            var select = document.getElementById('lang-switch');
+            if (langs.length < 2) {
+                return;
+            }
+            langs.forEach(function (item) {
+                var option = document.createElement('option');
+                option.value = item.value;
+                option.textContent = item.label || item.value;
+                option.selected = item.value === current;
+                select.appendChild(option);
+            });
+            select.style.display = '';
+        },
+
+        /**
+         * 切换语言：写入 Cookie user-lang（与积木页面共用），去掉地址上的 jmLang 后刷新
+         * @param {string} lang 语言代码
+         */
+        change: function (lang) {
+            document.cookie = 'user-lang=' + lang + '; path=/; max-age=604800';
+            var url = new URL(window.location.href);
+            url.searchParams.delete('jmLang');
+            window.location.href = url.toString();
+        },
+
+        /**
+         * 读取 Cookie
+         * @param {string} name Cookie 名
+         * @returns {string|null}
+         */
+        getCookie: function (name) {
+            var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+            return m ? decodeURIComponent(m[1]) : null;
+        }
+    };
+    JmLoginI18n.init();
+
     window.onload = function() {
         const urlParams = new URLSearchParams(window.location.search);
         const redirect = urlParams.get('redirect');

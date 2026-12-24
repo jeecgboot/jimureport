@@ -4,11 +4,11 @@
 
 # JimuReport 积木报表 —— 免费开源的报表与 BI 工具
 
-v2.5.6.1 | 2026-11-02
+v2.6.0 | 2026-12-25
 
 
 [![](https://img.shields.io/badge/Author-北京国炬信息技术-orange.svg)](https://guojusoft.com)
-[![](https://img.shields.io/badge/version-2.5.6.1-brightgreen.svg)](https://github.com/jeecgboot/JimuReport)
+[![](https://img.shields.io/badge/version-2.6.0-brightgreen.svg)](https://github.com/jeecgboot/JimuReport)
 [![](https://img.shields.io/badge/Blog-积木报表官网-blue.svg)](http://jimureport.com)
 [![](https://img.shields.io/badge/Docs-开发文档-9cf.svg)](https://help.jimureport.com)
 [![](https://img.shields.io/badge/免费-可商用-success.svg)](https://jimureport.com/vip)
@@ -85,7 +85,7 @@ v2.5.6.1 | 2026-11-02
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-spring-boot3-starter</artifactId>
-    <version>2.5.6.1</version>
+    <version>2.6.0</version>
  </dependency>
  <!-- mongo、redis和文件数据集支持包，按需引入 -->
  <dependency>
@@ -107,7 +107,7 @@ v2.5.6.1 | 2026-11-02
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-spring-boot4-starter</artifactId>
-    <version>2.5.6.1</version>
+    <version>2.6.0</version>
  </dependency>
 ```
 
@@ -139,7 +139,7 @@ v2.5.6.1 | 2026-11-02
 <dependency>
   <groupId>org.jeecgframework.jimureport</groupId>
   <artifactId>jimubi-spring-boot3-starter</artifactId>
-  <version>2.5.6.1</version>
+  <version>2.6.0</version>
 </dependency>
 ```
 
@@ -149,7 +149,7 @@ v2.5.6.1 | 2026-11-02
 <dependency>
   <groupId>org.jeecgframework.jimureport</groupId>
   <artifactId>jimubi-spring-boot4-starter</artifactId>
-  <version>2.5.6.1</version>
+  <version>2.6.0</version>
 </dependency>
 ```
 

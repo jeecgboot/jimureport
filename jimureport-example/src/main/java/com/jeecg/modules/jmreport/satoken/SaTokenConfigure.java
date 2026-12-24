@@ -58,7 +58,6 @@ public class SaTokenConfigure implements WebMvcConfigurer {
                 // 异常处理函数：每次认证函数发生异常时执行此函数 
                 .setError(e -> {
                     log.warn("---------- sa全局异常，path = " + SaHolder.getRequest().getRequestPath());
-                    log.warn("---------- sa全局认证，token = " + StpUtil.getTokenValue());
                     e.printStackTrace();
                     return SaResult.error(e.getMessage());
                 })

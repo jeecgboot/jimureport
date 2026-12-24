@@ -4,6 +4,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import com.jeecg.modules.jmreport.satoken.config.SecurityConfig;
 import com.jeecg.modules.jmreport.satoken.util.AjaxRequestUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.jeecg.modules.jmreport.common.util.JimuI18nUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 积木报表-设置默认首页跳转
@@ -41,17 +45,20 @@ public class LoginController {
                         @RequestParam String password,
                         @RequestParam(required = false) String redirect,
                         jakarta.servlet.http.HttpServletRequest req) {
-        logger.info("登录请求，用户名：" + username + "，密码：" + password);
+        logger.info("登录请求，用户名：{}", username);
         // 此处通过yml配置文件获取登录账号和密码，实际项目中请从数据库读取进行验证
         if (securityConfig.getUser().getName().equals(username) && securityConfig.getUser().getPassword().equals(password)) {
             StpUtil.login(securityConfig.getUser().getName());
-            logger.info("登录成功，当前会话tokeName={}, tokenValue={}", StpUtil.getTokenName(), StpUtil.getTokenValue());
+            logger.info("登录成功，用户名：{}", username);
 
             // 设置登录来源，方便退出登录时区分
             AjaxRequestUtils.setLoginSessionInfo();
-            // 如果存在合法回跳地址，则登录成功后跳转回原始页面
-            if (StringUtils.isNotBlank(redirect) && redirect.startsWith("/")) {
-                return "redirect:" + redirect;
+            // 如果存在合法回跳地址，则登录成功后跳转回原始页面（只允许站内路径，排除 //host、/\\host，避免 token 带到外站）
+            if (StringUtils.isNotBlank(redirect) && redirect.startsWith("/") && !redirect.startsWith("//") && !redirect.contains("\\")) {
+                //update-begin---author:scott ---date:20261117  for：登录后回跳设计页一直提示token失效——前端优先用URL上的token，否则取localStorage里的旧token，回跳时带上新token------------
+                String token = URLEncoder.encode(StpUtil.getTokenValue(), StandardCharsets.UTF_8);
+                return "redirect:" + redirect + (redirect.contains("?") ? "&" : "?") + "token=" + token;
+                //update-end---author:scott ---date:20261117  for：登录后回跳设计页一直提示token失效，回跳时带上新token------------
             }
             return "jmreport/list";
         }else{
@@ -85,7 +92,7 @@ public class LoginController {
      */
     @RequestMapping("/isLogin")
     public String isLogin() {
-        logger.info("查询登录状态:{}", StpUtil.getTokenInfo());
+        logger.info("查询登录状态:{}", StpUtil.isLogin());
         return "当前会话是否登录：" + StpUtil.isLogin();
     }
 
@@ -107,5 +114,23 @@ public class LoginController {
     @ResponseBody
     public boolean isDefaultCredentials() {
         return securityConfig.isGeneratedPassword();
+    }
+
+    /**
+     * 登录页多语言配置：是否开启、默认语言、可选语言（与 jeecg.jmreport.i18n 配置一致），未开启时登录页一律显示中文、不显示语言切换
+     *
+     * @return {"enable":true,"defaultLang":"zh-CN","langs":[{"value":"zh-CN","label":"简体中文"}]}
+     * @author wangshuai
+     * @since 2026-11-16 【LHZP-2831】积木报表整体国际化
+     */
+    @GetMapping("/loginLangs")
+    @ResponseBody
+    public Map<String, Object> loginLangs() {
+        Map<String, Object> result = new HashMap<>(4);
+        boolean enable = JimuI18nUtils.isEnabled();
+        result.put("enable", enable);
+        result.put("defaultLang", enable ? JimuI18nUtils.getDefaultLang() : "zh-CN");
+        result.put("langs", enable ? JimuI18nUtils.getLangs() : new ArrayList<>());
+        return result;
     }
 }

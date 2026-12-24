@@ -12,7 +12,7 @@
     <groupId>org.jeecgframework.jimureport</groupId>
     <name>jimureport-example</name>
     <artifactId>jimureport-example</artifactId>
-    <version>2.5</version>
+    <version>2.6.0</version>
 
     <url>http://www.jimureport.com</url>
     <description>积木报表集成示例</description>
@@ -48,15 +48,15 @@
         <java.version>17</java.version>
         <minio.version>8.0.3</minio.version>
         <druid.version>1.2.24</druid.version>
-        <minidao.version>1.10.22</minidao.version>
+        <minidao.version>1.10.25</minidao.version>
         <!-- DB驱动 -->
         <mysql-connector-java.version>8.0.27</mysql-connector-java.version>
         <!-- 积木报表版本 -->
-        <jimureport.version>2.5.6.1</jimureport.version>
-        <jimubi.version>2.5.6.1</jimubi.version>
+        <jimureport.version>2.6.0</jimureport.version>
+        <jimubi.version>2.6.0</jimubi.version>
         <jimuchatbi.version>1.2.0</jimuchatbi.version>
         <jimureport-echarts.version>2.3.0</jimureport-echarts.version>
-        <jimureport-nosql.version>2.5.0</jimureport-nosql.version>
+        <jimureport-nosql.version>2.6.0</jimureport-nosql.version>
         <!-- SQL解析引擎 -->
         <jsqlparser.version>5.0</jsqlparser.version>
     </properties>
@@ -200,6 +200,13 @@
             <artifactId>mysql-connector-java</artifactId>
             <version>${mysql-connector-java.version}</version>
             <scope>runtime</scope>
+            <!-- 驱动自带的 protobuf 3.11.4 太旧，会顶掉 Calcite(avatica) 需要的版本，导致文件数据集预览报 NoClassDefFoundError -->
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.protobuf</groupId>
+                    <artifactId>protobuf-java</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- oracle驱动-->
         <dependency>

@@ -13,13 +13,18 @@ import org.apache.commons.lang3.StringUtils;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.jeecg.modules.jmreport.api.JmReportTokenServiceI;
 import org.jeecg.modules.jmreport.common.constant.JmConst;
 import org.jeecg.modules.jmreport.common.expetion.JimuReportException;
 import org.jeecg.modules.jmreport.common.util.JimuSpringContextUtils;
 import org.jeecg.modules.jmreport.common.util.OkConvertUtils;
+import org.jeecg.modules.jmreport.common.vo.JmDictModel;
 import org.jeecg.modules.jmreport.common.vo.JmRoleModel;
+import org.jeecg.modules.jmreport.common.vo.JmSysDictModel;
 import org.jeecg.modules.jmreport.common.vo.JmUserModel;
 import org.jeecg.modules.jmreport.desreport.model.JmPage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -145,6 +150,9 @@ public class JimuReportTokenServiceImpl implements JmReportTokenServiceI {
                 "jmreport:datasource:query",          // 数据源-查询(列表/详情)
                 "jmreport:design:save",               // 设计器保存
                 "jmreport:ai:tableMeta",               // 积木报表 AI数据建模
+                "jmreport:i18n:list",                // 报表多语言-查看
+                "jmreport:i18n:save",                // 报表多语言-保存
+                "jmreport:i18n:delete",              // 报表多语言-删除
         };
     }
 
@@ -243,6 +251,60 @@ public class JimuReportTokenServiceImpl implements JmReportTokenServiceI {
             }
         }
         return headerTenantId;
+    }
+
+    /**
+     * 【示例】集成方系统字典：编码 -> 字典名称。实际项目换成查自己的字典表（如JeecgBoot的sys_dict）
+     */
+    private static final Map<String, String> DEMO_DICT_NAMES = new LinkedHashMap<String, String>() {{
+        put("sex", "性别");
+        put("xueli", "学历");
+    }};
+
+    /**
+     * 【示例】集成方系统字典：编码 -> 字典项。实际项目换成查自己的字典项表（如JeecgBoot的sys_dict_item）
+     */
+    private static final Map<String, List<JmDictModel>> DEMO_DICT_ITEMS = new LinkedHashMap<String, List<JmDictModel>>() {{
+        put("sex", Arrays.asList(new JmDictModel("1", "男"), new JmDictModel("2", "女")));
+        put("xueli", Arrays.asList(new JmDictModel("1", "大专"), new JmDictModel("2", "本科"),
+                new JmDictModel("3", "硕士"), new JmDictModel("4", "博士")));
+    }};
+
+    /**
+     * 根据字典编码查询字典项，在线填报的"数据字典"控件会先取这里，这里没有才用积木自己的字典。
+     * 只要按编码返回全部字典项即可，下拉搜索、已选项回显、分页都由积木侧完成
+     *
+     * @param dictCode 字典编码
+     * @return
+     */
+    @Override
+    public List<JmDictModel> getDictItems(String dictCode) {
+        return DEMO_DICT_ITEMS.get(dictCode);
+    }
+
+    /**
+     * 分页查询系统字典列表，供设计器"选择字典"弹窗的【系统字典】页签使用
+     *
+     * @param token    用户token
+     * @param dictName 字典名称（模糊查询，可为空）
+     * @param dictCode 字典编码（模糊查询，可为空）
+     * @param pageNo   当前页码
+     * @param pageSize 每页记录数
+     * @return
+     */
+    @Override
+    public JmPage<JmSysDictModel> getDictList(String token, String dictName, String dictCode, Integer pageNo, Integer pageSize) {
+        List<JmSysDictModel> allList = new ArrayList<>();
+        for (Map.Entry<String, String> dict : DEMO_DICT_NAMES.entrySet()) {
+            allList.add(new JmSysDictModel(dict.getKey(), dict.getValue()));
+        }
+        if (StringUtils.isNotEmpty(dictName)) {
+            allList.removeIf(dict -> dict.getDictName() == null || !dict.getDictName().contains(dictName));
+        }
+        if (StringUtils.isNotEmpty(dictCode)) {
+            allList.removeIf(dict -> dict.getDictCode() == null || !dict.getDictCode().contains(dictCode));
+        }
+        return buildPage(allList, pageNo, pageSize);
     }
 
     @Override
