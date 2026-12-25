@@ -1,4 +1,4 @@
-[中文](./README.md) | [English](./README.en-US.md) | 日本語
+[中文](./README.md) | [English](./.github/README.md) | 日本語
 
 
 

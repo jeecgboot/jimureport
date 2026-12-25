@@ -1,4 +1,4 @@
- 中文 | [English](./README.en-US.md) | [日本語](./README.ja-JP.md)
+ 中文 | [English](./.github/README.md) | [日本語](./README.ja-JP.md)
 
 
 
